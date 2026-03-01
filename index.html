@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Monitoring Dashboard</title>
+
+<style>
+:root {
+    --primary: #4CAF50;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #333;
+}
+
+body.dark {
+    --bg: #1e1e2f;
+    --card: #2a2a40;
+    --text: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toggle-btn {
+    background: white;
+    color: var(--primary);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.metric {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 10px;
+    color: var(--primary);
+}
+
+.progress-container {
+    margin-top: 10px;
+    background: #ddd;
+    border-radius: 20px;
+    height: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary);
+    width: 0;
+    transition: width 0.5s ease;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    Health Monitoring Dashboard
+    <button class="toggle-btn" onclick="toggleDarkMode()">🌙</button>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>❤️ Heart Rate</h3>
+        <div class="metric" id="heartRate">72 bpm</div>
+    </div>
+
+    <div class="card">
+        <h3>😴 Sleep Duration</h3>
+        <div class="metric" id="sleep">7.2 hrs</div>
+    </div>
+
+    <div class="card">
+        <h3>🚶 Steps</h3>
+        <div class="metric" id="steps">6500</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="stepsBar"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🔥 Calories</h3>
+        <div class="metric" id="calories">1200 kcal</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="caloriesBar"></div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    Stay Healthy 💚 | Health Dashboard
+</footer>
+
+<script>
+
+// Load saved data
+let steps = localStorage.getItem("steps") || 6500;
+let calories = localStorage.getItem("calories") || 1200;
+
+// Update UI
+function updateUI() {
+    document.getElementById("steps").innerText = steps;
+    document.getElementById("calories").innerText = calories + " kcal";
+
+    document.getElementById("stepsBar").style.width = 
+        (steps / 10000) * 100 + "%";
+
+    document.getElementById("caloriesBar").style.width = 
+        (calories / 2000) * 100 + "%";
+}
+
+updateUI();
+
+// Simulate heart rate changes
+setInterval(() => {
+    let heart = Math.floor(Math.random() * (100 - 60) + 60);
+    document.getElementById("heartRate").innerText = heart + " bpm";
+}, 3000);
+
+// Simulate activity updates every 5 seconds
+setInterval(() => {
+    steps = parseInt(steps) + Math.floor(Math.random() * 50);
+    calories = parseInt(calories) + Math.floor(Math.random() * 10);
+
+    localStorage.setItem("steps", steps);
+    localStorage.setItem("calories", calories);
+
+    updateUI();
+}, 5000);
+
+// Dark Mode Toggle
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+}
+
+</script>
+
+</body>
+</html>
